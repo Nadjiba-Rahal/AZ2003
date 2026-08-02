@@ -110,46 +110,47 @@ steps:
     imageToDeploy: 'acraz2003rahal.azurecr.io/aspnetcorecontainer:latest'
     containerAppName: 'aca-az2003'
     resourceGroup: 'RG1'
-Key Features Implemented
-1. Containerized Application
-Multi-stage Dockerfile for optimized image size
+```
 
-Automatic build on code changes
+## Key Features Implemented
 
-2. Secure Authentication
-User-assigned managed identity for authentication
+### 1. Containerized Application
+- Multi-stage Dockerfile for optimized image size
+- Automatic build on code changes
 
-AcrPull permissions for image access
+### 2. Secure Authentication
+- User-assigned managed identity for authentication
+- AcrPull permissions for image access
+- Service Bus connection using managed identity
 
-Service Bus connection using managed identity
+### 3. HTTP Scaling
+- Minimum replicas: 0
+- Maximum replicas: 2
+- Scaling threshold: 10,000 concurrent requests
 
-3. HTTP Scaling
-Minimum replicas: 0
+### 4. Revision Management
+- Multiple revision mode enabled
+- Revision labels: `en cours` (active) and `mise à jour` (updated)
+- Traffic distribution: 75% to `en cours`, 25% to `mise à jour`
 
-Maximum replicas: 2
+### 5. CI/CD Automation
+- Automated pipeline triggered by GitHub pushes
+- Self-hosted agent for build and deployment
+- Automatic revision creation on deployment
 
-Scaling threshold: 10,000 concurrent requests
+---
 
-4. Revision Management
-Multiple revision mode enabled
+## Testing Instructions
 
-Revision labels: en cours (active) and mise à jour (updated)
+### 1. Access the API
 
-Traffic distribution: 75% to en cours, 25% to mise à jour
-
-5. CI/CD Automation
-Automated pipeline triggered by GitHub pushes
-
-Self-hosted agent for build and deployment
-
-Automatic revision creation on deployment
-
-Testing Instructions
-1. Access the API
-bash
+```bash
 curl -X GET https://aca-az2003.nicewave-463b7b6c.italynorth.azurecontainerapps.io/weatherforecast
-2. Expected Response
-json
+```
+
+### 2. Expected Response
+
+```json
 [
   {
     "date": "2026-08-03",
@@ -160,30 +161,45 @@ json
   },
   ...
 ]
-3. Verify Traffic Splitting
-Send 20 requests to the endpoint
+```
 
-Approximately 15 should come from the en cours revision (75%)
+### 3. Verify Traffic Splitting
 
-Approximately 5 should come from the mise à jour revision (25%)
+- Send 20 requests to the endpoint
+- Approximately 15 should come from the `en cours` revision (75%)
+- Approximately 5 should come from the `mise à jour` revision (25%)
 
-Cleanup
+---
+
+## Cleanup
+
 To delete all Azure resources and avoid charges:
 
-bash
+```bash
 az group delete --name RG1 --yes --no-wait
-Documentation References
-Azure Container Apps Documentation
+```
 
-Azure DevOps Pipelines
+---
 
-Docker Documentation
+## Documentation References
 
-.NET Documentation
+- [Azure Container Apps Documentation](https://learn.microsoft.com/en-us/azure/container-apps/)
+- [Azure DevOps Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/)
+- [Docker Documentation](https://docs.docker.com/)
+- [.NET Documentation](https://learn.microsoft.com/en-us/dotnet/)
 
-Author
-Nadjiba Rahal
+---
 
-GitHub: Nadjiba-Rahal
+## Author
 
-Email: rahalnadjiba5@gmail.com
+**Nadjiba Rahal**
+
+- GitHub: [Nadjiba-Rahal](https://github.com/Nadjiba-Rahal)
+- Email: rahalnadjiba5@gmail.com
+
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```
