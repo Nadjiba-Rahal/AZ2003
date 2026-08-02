@@ -24,6 +24,7 @@ graph LR
     B --> C[Docker Build]
     C --> D[Push to ACR]
     D --> E[Deploy to Container App]
+```
 ### High-Level Workflow
 GitHub Push → Azure Pipelines → Docker Build → ACR Push → Container App Deployment
 
