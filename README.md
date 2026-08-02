@@ -18,7 +18,12 @@ This project implements a fully automated CI/CD pipeline for deploying a contain
 ---
 
 ## Architecture
-
+```mermaid
+graph LR
+    A[GitHub Push] --> B[Azure Pipelines]
+    B --> C[Docker Build]
+    C --> D[Push to ACR]
+    D --> E[Deploy to Container App]
 ### High-Level Workflow
 GitHub Push → Azure Pipelines → Docker Build → ACR Push → Container App Deployment
 
