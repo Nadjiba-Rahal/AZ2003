@@ -26,8 +26,6 @@ text
 
 ### Component Diagram
 
-![Architecture Diagram](https://via.placeholder.com/800x400?text=Architecture+Diagram)
-
 ---
 
 ## Technologies Used
